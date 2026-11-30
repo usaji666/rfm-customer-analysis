@@ -1,0 +1,56 @@
+{
+  "version": "v0.1",
+  "stage": "准备环境与读取数据",
+  "environment": {
+    "python": "3.12.14",
+    "pandas": "2.2.3",
+    "openpyxl": "3.1.5"
+  },
+  "source_file": "PYTHON-RFM.xlsx",
+  "sheet_names": [
+    "Sheet1"
+  ],
+  "selected_sheet": "Sheet1",
+  "row_count": 28833,
+  "column_count": 9,
+  "columns": [
+    {
+      "name": "品牌名称",
+      "dtype": "object"
+    },
+    {
+      "name": "买家昵称",
+      "dtype": "object"
+    },
+    {
+      "name": "付款日期",
+      "dtype": "datetime64[ns]"
+    },
+    {
+      "name": "订单状态",
+      "dtype": "object"
+    },
+    {
+      "name": "实付金额",
+      "dtype": "int64"
+    },
+    {
+      "name": "邮费",
+      "dtype": "int64"
+    },
+    {
+      "name": "省份",
+      "dtype": "object"
+    },
+    {
+      "name": "城市",
+      "dtype": "object"
+    },
+    {
+      "name": "购买数量",
+      "dtype": "int64"
+    }
+  ],
+  "required_columns_present": true,
+  "source_modified": false
+}
