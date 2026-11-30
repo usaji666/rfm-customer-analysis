@@ -26,6 +26,21 @@ python step01_read_data.py --input "data/PYTHON-RFM.xlsx" --report reports/step0
 
 Windows 可使用 `.venv\Scripts\activate` 激活环境。
 
+## 第二步：数据质量检查
+
+1. 检查各字段的空值及空白字符串。
+2. 按交易状态统计记录数与可解析的实付金额。
+3. 检查全部字段完全一致的重复记录，区分涉及行数与多余行数。
+4. 检查付款日期缺失、解析失败及日期范围。
+5. 检查金额缺失、非数值、无限值、零值、负值及 IQR 离群点。
+6. 核对原始附件未被修改，保存不含客户身份的汇总报告。
+
+```bash
+python step02_check_quality.py --input "data/PYTHON-RFM.xlsx" --report local-results/step02_quality.json
+```
+
+此步骤仅检查，不删除或填补记录。统计离群点需进一步核实，不能直接认定为错误。
+
 ## 数据说明
 
 原始 Excel 不放进仓库，通过 `--input` 指定本地路径。`.gitignore` 排除原始数据、CSV 明细和环境文件。

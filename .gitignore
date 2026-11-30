@@ -9,3 +9,4 @@ data/
 *.xls
 *.csv
 local-results/
+reports/step02_quality.json
