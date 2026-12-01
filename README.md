@@ -137,6 +137,21 @@ python step08_inspect_distribution.py --input local-results/step07_customer_rfm.
 python step09_score_rfm.py --input local-results/step07_customer_rfm.csv --output-dir local-results
 ```
 
+## 第十步：组合编码与映射八类客户
+
+分步骤代码与中文注释见 [step10_segment_customers.py](step10_segment_customers.py)。
+
+1. 读取第九步评分表，检查客户唯一性和三项得分的有效性。
+2. 按 R、F、M 顺序拼接三位文本编码，保留前导零。
+3. 使用固定映射生成八类客户标签，保留原始指标和得分。
+4. 检查标签无缺失、人数无遗漏，保存并回读核对本地结果。
+
+```bash
+python step10_segment_customers.py --input local-results/step09_scored_rfm.csv --output-dir local-results
+```
+
+CSV 导入 Excel 时需将“RFM编码”指定为文本，避免前导零丢失。
+
 ## 数据说明
 
 原始 Excel 不放进仓库，通过 `--input` 指定本地路径。`.gitignore` 排除原始数据、CSV 明细和环境文件。
