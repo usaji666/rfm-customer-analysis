@@ -57,6 +57,8 @@ python step03_clean_formats.py --input "data/PYTHON-RFM.xlsx" --output-dir local
 
 ## 第四步：筛选有效成功交易
 
+分步骤代码与中文注释见 [step04_filter_valid.py](step04_filter_valid.py)，可按编号阅读各段处理逻辑。
+
 1. 读取第三步清洗后的 CSV，并将客户昵称保留为字符串。
 2. 同时满足交易状态为“交易成功”、昵称非空、日期可解析、金额为有限正数的记录才保留。
 3. 统计排除原因与去重后的排除总数，保存本地有效交易明细及摘要。
