@@ -110,6 +110,19 @@ python rfm_config.py
 python step07_build_rfm.py --input local-results/step05_period.csv --output-dir local-results
 ```
 
+## 第八步：检查指标分布与选择分层方法
+
+1. 读取客户级 RFM 表，检查指标有效性和客户唯一性。
+2. 查看均值、中位数、分位数、极值、频次分布及并列值。
+3. 检查五分位边界是否重复，比较均值二分的区分度。
+4. 记录方法选择依据，统计结果仅保存到本地。
+
+分步骤代码见 [step08_inspect_distribution.py](step08_inspect_distribution.py)，方法说明见 [SEGMENTATION_METHOD.md](SEGMENTATION_METHOD.md)。
+
+```bash
+python step08_inspect_distribution.py --input local-results/step07_customer_rfm.csv --output-dir local-results
+```
+
 ## 数据说明
 
 原始 Excel 不放进仓库，通过 `--input` 指定本地路径。`.gitignore` 排除原始数据、CSV 明细和环境文件。
