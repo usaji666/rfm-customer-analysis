@@ -55,6 +55,19 @@ python step03_clean_formats.py --input "data/PYTHON-RFM.xlsx" --output-dir local
 
 此步骤保留全部交易状态；CSV 回读时需指定昵称为字符串并解析付款日期。
 
+## 第四步：筛选有效成功交易
+
+1. 读取第三步清洗后的 CSV，并将客户昵称保留为字符串。
+2. 同时满足交易状态为“交易成功”、昵称非空、日期可解析、金额为有限正数的记录才保留。
+3. 统计排除原因与去重后的排除总数，保存本地有效交易明细及摘要。
+4. 回读验证筛选条件、客户昵称、日期和金额合计，并确认输入文件未改变。
+
+```bash
+python step04_filter_valid.py --input local-results/step03_cleaned.csv --output-dir local-results
+```
+
+此步骤不额外限定日期窗口。排除原因可能重叠，不能直接相加当作排除总数。
+
 ## 数据说明
 
 原始 Excel 不放进仓库，通过 `--input` 指定本地路径。`.gitignore` 排除原始数据、CSV 明细和环境文件。
