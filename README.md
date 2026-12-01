@@ -152,6 +152,19 @@ python step10_segment_customers.py --input local-results/step09_scored_rfm.csv -
 
 CSV 导入 Excel 时需将“RFM编码”指定为文本，避免前导零丢失。
 
+## 第十一步：汇总群体规模与历史金额贡献
+
+分步骤代码与中文注释见 [step11_summarize_segments.py](step11_summarize_segments.py)。
+
+1. 读取客户分群表，验证客户唯一性及编码与标签的一致性。
+2. 按群体统计客户数和历史实付金额，补齐没有客户的群体。
+3. 分别以客户总数和金额总和为分母计算占比，并计算群体人均金额。
+4. 核对人数、金额及占比合计，保存并回读验证本地汇总。
+
+```bash
+python step11_summarize_segments.py --input local-results/step10_segmented_customers.csv --output-dir local-results
+```
+
 ## 数据说明
 
 原始 Excel 不放进仓库，通过 `--input` 指定本地路径。`.gitignore` 排除原始数据、CSV 明细和环境文件。
