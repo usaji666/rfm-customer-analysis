@@ -179,6 +179,19 @@ python step11_summarize_segments.py --input local-results/step10_segmented_custo
 python step12_validate_results.py --source data/PYTHON-RFM.xlsx --results-dir local-results
 ```
 
+## 第十三步：将分群统计转化为业务发现
+
+1. 读取客户分群和汇总表，核对人数与金额。
+2. 对比单次与重复购买规模，识别近期高消费的单次购买客户。
+3. 汇总较久未购买的高消费人群，对比核心客群与全体客户的消费贡献。
+4. 记录数据观察、业务含义和适用边界，并在本地生成业务发现。
+
+分步骤代码与中文注释见 [step13_business_findings.py](step13_business_findings.py)。
+
+```bash
+python step13_business_findings.py --results-dir local-results
+```
+
 ## 数据说明
 
 原始 Excel 不放进仓库，通过 `--input` 指定本地路径。`.gitignore` 排除原始数据、CSV 明细和环境文件。
