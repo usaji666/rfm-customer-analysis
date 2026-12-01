@@ -165,6 +165,20 @@ CSV 导入 Excel 时需将“RFM编码”指定为文本，避免前导零丢失
 python step11_summarize_segments.py --input local-results/step10_segmented_customers.csv --output-dir local-results
 ```
 
+## 第十二步：验证 RFM 结果
+
+分步骤代码与中文注释见 [step12_validate_results.py](step12_validate_results.py)。
+
+1. 从原始 Excel 按既定口径独立复算有效交易、客户级指标、得分及标签。
+2. 核对交易数、客户数、金额合计，以及各群人数、金额与占比。
+3. 选择普通样本、累计金额最高及交易频次最高的客户，按原始 Excel 行号回查交易。
+4. 分别保留与删除完全重复行，重算阈值与分群，比较处理差异。
+5. 保存本地核对报告，记录抽样依据和原始行号。
+
+```bash
+python step12_validate_results.py --source data/PYTHON-RFM.xlsx --results-dir local-results
+```
+
 ## 数据说明
 
 原始 Excel 不放进仓库，通过 `--input` 指定本地路径。`.gitignore` 排除原始数据、CSV 明细和环境文件。
