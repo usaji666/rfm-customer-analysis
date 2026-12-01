@@ -85,6 +85,17 @@ python step05_filter_period.py --input local-results/step04_valid.csv --start 20
 
 窗口包含开始日，不包含结束日；日期参数可按分析任务调整。
 
+## 第六步：确定 RFM 指标定义
+
+1. 明确观察窗口和分析基准日。
+2. 以客户为聚合粒度，定义最近购买间隔、成功交易记录数和累计实付金额。
+3. 记录客户标识、订单粒度、金额单位及时间口径限制。
+4. 将参数集中保存到 [rfm_config.py](rfm_config.py)，定义见 [RFM_DEFINITIONS.md](RFM_DEFINITIONS.md)。
+
+```bash
+python rfm_config.py
+```
+
 ## 数据说明
 
 原始 Excel 不放进仓库，通过 `--input` 指定本地路径。`.gitignore` 排除原始数据、CSV 明细和环境文件。
