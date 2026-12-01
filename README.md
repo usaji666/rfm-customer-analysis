@@ -70,6 +70,21 @@ python step04_filter_valid.py --input local-results/step03_cleaned.csv --output-
 
 此步骤不额外限定日期窗口。排除原因可能重叠，不能直接相加当作排除总数。
 
+## 第五步：限定分析期间
+
+分步骤代码与中文注释见 [step05_filter_period.py](step05_filter_period.py)。
+
+1. 读取第四步有效交易，解析付款日期并确认日期有效。
+2. 设置分析开始日与不包含的结束日，验证开始日早于结束日。
+3. 使用 `ge(start_date)` 与 `lt(end_date)` 同时筛选，完整覆盖结束日前一天。
+4. 保存期间内交易，回读核对日期、昵称、记录数与金额合计。
+
+```bash
+python step05_filter_period.py --input local-results/step04_valid.csv --start 2019-01-01 --end 2019-07-01 --output-dir local-results
+```
+
+窗口包含开始日，不包含结束日；日期参数可按分析任务调整。
+
 ## 数据说明
 
 原始 Excel 不放进仓库，通过 `--input` 指定本地路径。`.gitignore` 排除原始数据、CSV 明细和环境文件。
