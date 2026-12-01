@@ -123,6 +123,20 @@ python step07_build_rfm.py --input local-results/step05_period.csv --output-dir 
 python step08_inspect_distribution.py --input local-results/step07_customer_rfm.csv --output-dir local-results
 ```
 
+## 第九步：计算阈值与 RFM 得分
+
+分步骤代码与中文注释见 [step09_score_rfm.py](step09_score_rfm.py)。
+
+1. 读取客户级 RFM 原始表，验证客户唯一性和指标有效性。
+2. 按客户计算 R、F、M 均值，使用完整精度作为阈值。
+3. R 小于等于均值记 1 分，F、M 大于等于各自均值记 1 分，其余记 0 分。
+4. 保留原始指标，新增三列得分，核对同值同分与各维度人数。
+5. 本地保存并回读评分表，确认输入未被修改。
+
+```bash
+python step09_score_rfm.py --input local-results/step07_customer_rfm.csv --output-dir local-results
+```
+
 ## 数据说明
 
 原始 Excel 不放进仓库，通过 `--input` 指定本地路径。`.gitignore` 排除原始数据、CSV 明细和环境文件。
