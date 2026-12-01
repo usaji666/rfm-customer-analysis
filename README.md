@@ -41,6 +41,20 @@ python step02_check_quality.py --input "data/PYTHON-RFM.xlsx" --report local-res
 
 此步骤仅检查，不删除或填补记录。统计离群点需进一步核实，不能直接认定为错误。
 
+## 第三步：删除重复记录与统一格式
+
+1. 按全部原始字段删除完全重复行，保留第一条。
+2. 将昵称转为字符串类型，去除首尾空格，保留大小写和原有标识。
+3. 将付款日期转为日期时间类型，将实付金额转为数值类型。
+4. 遇到无法解析的非空日期或金额时停止导出，避免静默丢失信息。
+5. 本地保存清洗后的 CSV 与摘要，回读核对日期精度、记录数和金额合计。
+
+```bash
+python step03_clean_formats.py --input "data/PYTHON-RFM.xlsx" --output-dir local-results
+```
+
+此步骤保留全部交易状态；CSV 回读时需指定昵称为字符串并解析付款日期。
+
 ## 数据说明
 
 原始 Excel 不放进仓库，通过 `--input` 指定本地路径。`.gitignore` 排除原始数据、CSV 明细和环境文件。
