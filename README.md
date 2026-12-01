@@ -96,6 +96,20 @@ python step05_filter_period.py --input local-results/step04_valid.csv --start 20
 python rfm_config.py
 ```
 
+## 第七步：聚合客户级 RFM 表
+
+分步骤代码与中文注释见 [step07_build_rfm.py](step07_build_rfm.py)。
+
+1. 读取第五步期间数据，引用统一配置核对字段、有效交易条件和观察窗口。
+2. 按客户昵称分组，取最近付款时间、统计交易记录数并累计实付金额。
+3. 使用基准日减去最近购买的日历日期，得到 R。
+4. 整理为客户昵称、最近购买时间、R、F、M，每位客户一行。
+5. 核对客户唯一性、频次总和、金额合计及指标范围，保存并回读验证本地结果。
+
+```bash
+python step07_build_rfm.py --input local-results/step05_period.csv --output-dir local-results
+```
+
 ## 数据说明
 
 原始 Excel 不放进仓库，通过 `--input` 指定本地路径。`.gitignore` 排除原始数据、CSV 明细和环境文件。
