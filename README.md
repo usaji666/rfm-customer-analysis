@@ -192,6 +192,19 @@ python step12_validate_results.py --source data/PYTHON-RFM.xlsx --results-dir lo
 python step13_business_findings.py --results-dir local-results
 ```
 
+## 第十四步：制定可验证的运营建议
+
+1. 为二购、召回与核心客户维护分别定义客群和实验动作。
+2. 设定客户随机分组、对照策略、统一观察期和有效订单口径。
+3. 明确购买率、人均贡献和触达护栏，设定实验前的扩量标准。
+4. 根据对照组基线与最小有意义提升估算样本量。
+
+详见 [运营实验方案](OPERATING_EXPERIMENTS.md)与[样本量估算脚本](step14_estimate_experiment_size.py)。
+
+```bash
+python step14_estimate_experiment_size.py --baseline 0.10 --uplift 0.03
+```
+
 ## 数据说明
 
 原始 Excel 不放进仓库，通过 `--input` 指定本地路径。`.gitignore` 排除原始数据、CSV 明细和环境文件。
